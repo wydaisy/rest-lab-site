@@ -1,0 +1,17 @@
+---
+layout: layouts/base.njk
+title: Projects — REST Lab
+---
+<h1>Projects & Studies</h1>
+<div class="grid">
+{% for pr in collections.projects | sort(attribute="data.order") %}
+  <article class="card">
+    <h2>{{ pr.data.title }}</h2>
+    <p class="small"><strong>Status:</strong> {{ pr.data.status }}</p>
+    {% if pr.data.registration %}<p><a href="{{ pr.data.registration }}" target="_blank" rel="noopener">ClinicalTrials Registration</a></p>{% endif %}
+    {{ pr.templateContent | safe }}
+    {% if pr.data.cta_email %}<p><a class="btn" href="mailto:{{ pr.data.cta_email }}">Participate / Ask a question</a></p>{% endif %}
+    {% if pr.data.pi_email and pr.data.pi_email != pr.data.cta_email %}<p class="small">PI: <a href="mailto:{{ pr.data.pi_email }}">{{ pr.data.pi_email }}</a></p>{% endif %}
+  </article>
+{% endfor %}
+</div>

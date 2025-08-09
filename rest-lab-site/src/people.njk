@@ -1,0 +1,15 @@
+---
+layout: layouts/base.njk
+title: People — REST Lab
+---
+<h1>People</h1>
+<div class="grid">
+{% for p in collections.people | sort(attribute="data.order") %}
+  <article class="card">
+    <h2>{{ p.data.name }}</h2>
+    <p class="small">{{ p.data.role }}</p>
+    {% if p.data.email %}<p><a href="mailto:{{ p.data.email }}">{{ p.data.email }}</a></p>{% endif %}
+    {{ p.templateContent | safe }}
+  </article>
+{% endfor %}
+</div>

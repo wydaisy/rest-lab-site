@@ -1,0 +1,10 @@
+---
+layout: layouts/base.njk
+title: News — REST Lab
+---
+<h1>News</h1>
+<ul>
+{% for n in collections.news | sort(false, true, "data.date") %}
+  <li><strong>{{ n.data.title }}</strong> — {{ n.data.date }}<br/>{{ n.templateContent | safe }}</li>
+{% endfor %}
+</ul>

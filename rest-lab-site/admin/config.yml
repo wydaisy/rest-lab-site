@@ -1,0 +1,69 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "static/uploads"
+public_folder: "/uploads"
+
+site_url: "/"
+logo_url: ""
+
+collections:
+  - name: "pages"
+    label: "Pages"
+    files:
+      - file: "src/pages/index.njk"
+        label: "Home"
+        name: "home"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Body", name: "body", widget: "markdown" }
+  - name: "people"
+    label: "People"
+    folder: "src/people"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Name", name: "name", widget: "string"}
+      - {label: "Role", name: "role", widget: "string"}
+      - {label: "Email", name: "email", widget: "string", required: false}
+      - {label: "Affiliation", name: "affiliation", widget: "string", required: false}
+      - {label: "Order", name: "order", widget: "number", value_type: "int", default: 99}
+      - {label: "Bio", name: "body", widget: "markdown", required: false}
+  - name: "projects"
+    label: "Projects/Studies"
+    folder: "src/projects"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Title", name: "title", widget: "string"}
+      - {label: "Status", name: "status", widget: "string"}
+      - {label: "ClinicalTrials Registration URL", name: "registration", widget: "string", required: false}
+      - {label: "Participate / Contact Email", name: "cta_email", widget: "string", required: false}
+      - {label: "PI Email", name: "pi_email", widget: "string", required: false}
+      - {label: "Order", name: "order", widget: "number", value_type: "int", default: 99}
+      - {label: "Summary", name: "body", widget: "markdown", required: false}
+  - name: "publications"
+    label: "Publications (Selected)"
+    folder: "src/publications"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Title", name: "title", widget: "string"}
+      - {label: "Venue", name: "venue", widget: "string", required: false}
+      - {label: "Year", name: "year", widget: "number", value_type: "int", required: false}
+      - {label: "Authors", name: "authors", widget: "string", required: false}
+      - {label: "Link", name: "link", widget: "string", required: false}
+      - {label: "Order", name: "order", widget: "number", value_type: "int", default: 99}
+  - name: "news"
+    label: "News"
+    folder: "src/news"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Title", name: "title", widget: "string"}
+      - {label: "Date", name: "date", widget: "datetime"}
+      - {label: "Order", name: "order", widget: "number", value_type: "int", default: 99}
+      - {label: "Body", name: "body", widget: "markdown", required: false}
+
+# Global settings editable via CMS (site.json) could be added with a custom widget, but we'll keep it simple.

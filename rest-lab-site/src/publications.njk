@@ -1,0 +1,11 @@
+---
+layout: layouts/base.njk
+title: Publications — REST Lab
+---
+<h1>Publications (Selected)</h1>
+<p>See the full list on <a href="{{ site.scholar_url }}" target="_blank" rel="noopener">Google Scholar</a>.</p>
+<ul>
+{% for pub in collections.publications | sort(attribute="data.order") %}
+  <li><strong>{{ pub.data.title }}</strong> — {{ pub.data.venue }} ({{ pub.data.year }}). {{ pub.data.authors }} {% if pub.data.link %}<a href="{{ pub.data.link }}" target="_blank" rel="noopener">link</a>{% endif %}</li>
+{% endfor %}
+</ul>

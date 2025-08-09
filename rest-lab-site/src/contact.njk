@@ -1,0 +1,20 @@
+---
+layout: layouts/base.njk
+title: Contact — REST Lab
+---
+<h1>Contact</h1>
+<p>{{ site.department }} — {{ site.city_state }}</p>
+
+<form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="card">
+  <input type="hidden" name="form-name" value="contact">
+  <p class="hidden"><label>Don’t fill this out: <input name="bot-field"></label></p>
+  <label>Your name</label>
+  <input type="text" name="name" required />
+  <label>Your email</label>
+  <input type="email" name="email" required />
+  <label>Message</label>
+  <textarea name="message" rows="5" required></textarea>
+  <button class="btn" type="submit">Send</button>
+</form>
+
+<p class="small">Prefer email? <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></p>
